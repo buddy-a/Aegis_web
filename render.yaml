@@ -1,0 +1,16 @@
+# Render Blueprint. Render reads this file when you choose New → Blueprint and pick this repo.
+# It creates the API service from backend/Dockerfile. Render generates JWT_SECRET for you.
+# You paste DATABASE_URL (from Neon) and VAULT_KEY when Render asks.
+services:
+  - type: web
+    name: aegis-api
+    runtime: docker
+    rootDir: backend
+    plan: free
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: VAULT_KEY
+        sync: false
