@@ -15,7 +15,7 @@ COPY . .
 
 USER aegis
 
-EXPOSE 8000
+EXPOSE 10000
 
 # Apply migrations, then start the API. Secrets come from the environment, never from the image.
-CMD ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --no-server-header"]
+CMD ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port "${PORT:-10000}" --no-server-header"]
