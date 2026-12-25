@@ -68,9 +68,15 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
+    expect(find.textContaining('DEMO DATA: 3 of 3'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Latest events'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
     expect(find.text('Latest events'), findsOneWidget);
     expect(find.text('DEMO: Sample login anomaly'), findsOneWidget);
-    expect(find.textContaining('DEMO DATA: 3 of 3'), findsOneWidget);
   });
 
   testWidgets('shows retry when the server is unreachable', (tester) async {
