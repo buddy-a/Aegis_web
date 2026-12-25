@@ -1,0 +1,40 @@
+name: Build and test
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+
+  android-apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      # Generates the android/ folder the first time. Existing lib/ and test/ files are kept.
+      - run: flutter create --platforms=android --project-name aegis_app .
+      - run: flutter pub get
+      - run: flutter test
+      # Obfuscated release build. Symbols are written to build/symbols and are NOT uploaded.
+      - run: flutter build apk --release --obfuscate --split-debug-info=build/symbols
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aegis-apk
+          path: mobile/build/app/outputs/flutter-apk/app-release.apk
